@@ -9,6 +9,7 @@
     <link href="../adaptive.css" rel="stylesheet" type="text/css" media="all">
     <link href="../curtain.css" rel="stylesheet" type="text/css" media="all">
     <script src="../curtain.js" defer></script>
+    <script src="../navigation.js" defer></script>
     <script src="gallery.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +27,9 @@
       <a href="../index.html" aria-label="Home">
         <img src="../images/logo.svg" id="logo" alt="">
       </a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">
+        <img src="../images/hamburger.svg" alt="">
+      </button>
       <div id="nav-links">
         <a href="../about-page/about.html">
           <h3 class="text-nav" id="info">INFO</h3>
@@ -51,12 +55,13 @@
           <h2>For the audience at home.</h2>
         </div>
 
-        <img src="../images/light.svg" id="light" alt="" aria-hidden="true">
-
-        <a id="desc" class="note" href="https://chuuryn.github.io/SURRENDER/" target="_blank" rel="noopener noreferrer" aria-live="polite">
-          <h3>Surrender - Interactive Web Poem</h3>
-          <p>Surrender is an interactive web experience that opens a private window into the subconscious of someone consumed by a forbidden devotion to a figure of the cloth.</p>
-        </a>
+        <div id="description-wrap">
+          <img src="../images/light.svg" id="light" alt="" aria-hidden="true">
+          <a id="desc" class="note" href="https://chuuryn.github.io/SURRENDER/" target="_blank" rel="noopener noreferrer" aria-live="polite">
+            <h3>Surrender - Interactive Web Poem</h3>
+            <p>Surrender is an interactive web experience that opens a private window into the subconscious of someone consumed by a forbidden devotion to a figure of the cloth.</p>
+          </a>
+        </div>
       </div>
 
       <div id="tv">
