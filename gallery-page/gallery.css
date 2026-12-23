@@ -1,0 +1,177 @@
+html:has(.gallery-page),
+.gallery-page {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.gallery-page {
+  height: 100vh;
+  height: 100dvh;
+  touch-action: none;
+}
+
+main {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  align-items: start;
+}
+
+main > h1 {
+  margin: 0 0 -0.2em;
+}
+
+#tv {
+  grid-column: 1 / 7;
+  grid-row: 1;
+  width: 100%;
+  position: relative;
+  margin: 0;
+}
+
+#tv-frame {
+  display: block;
+  width: 100%;
+  position: relative;
+  z-index: 3;
+}
+
+#screen {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: 75%;
+  height: auto;
+  transform: translateX(-50%) scale(1.2);
+  z-index: 1;
+}
+
+#knob-button {
+  position: absolute;
+  top: 88%;
+  right: 69%;
+  width: 10.5%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-10%, -50%) rotate(var(--turn, 0deg)) scale(-0.8);
+  z-index: 4;
+}
+
+#knob-button:hover {
+  width: 12%;
+}
+
+#knob-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+
+#knob-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+#right-column {
+  position: relative;            /* NEW: anchor for the starburst */
+  grid-column: 7 / 12;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto; /* removes stretching*/
+  align-content: end; /* pushes elements to the bottom together */
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding-bottom: clamp(0.5rem, 2vw, 2rem);
+}
+
+#title {
+  justify-self: end;
+  text-align: left;
+  margin: 0;
+}
+
+#desc {
+  display: block;
+  justify-self: start;
+  align-self: end;
+  z-index: 5;
+  width: 90%;
+  height: auto;
+  text-align: left;
+  transform: rotate(5deg);
+  transform-origin: bottom left;
+  color: var(--color);
+}
+
+#desc:hover {
+  transform-origin: top left;
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* ---------- DECORATIONS ----------
+   They float on top of the grid: absolutely positioned with an explicit size,
+   so they never take a cell or push the title / note around.
+   left / top / width are % of the box they sit in. */
+
+/* Starburst behind the note's top-right corner.
+   Its % are of #right-column (the title + note area). It was the reason the
+   layout broke: as a normal child it became its own grid row at full size. */
+#light {
+  position: absolute;
+  left: 75%;
+  top: 47%;
+  width: 29%;
+  height: auto;
+  max-width: none;
+  z-index: 1;                    /* below the note (z-index 5) */
+  filter: none;
+  pointer-events: none;
+}
+
+/* Reusable class for any other little decoration (studs, beads, stars...).
+   Put them directly inside <main>; % are then of the whole page area.
+   Usage: <img class="deco" style="--x: 2%; --y: 1%; --w: 4%" src="..." alt="" aria-hidden="true"> */
+.deco {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+  width: var(--w, 5%);
+  height: auto;
+  max-width: none;
+  z-index: 5;
+  pointer-events: none;
+}
+
+h3 {
+  padding-bottom: 1rem;
+}
+
+#instruct {
+  grid-column: 1 / 7;
+  grid-row: 2;
+  color: var(--secondary-color);
+  width: 100%;
+  text-align: center;
+  margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
+  transform: translateY(-30px);
+}
+
+#click-me {
+  grid-column: 10;
+  grid-row: 2;
+  justify-self: center;
+  width: 100%;
+  margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
+  color: var(--secondary-color);
+  text-align: center;
+  transform: translateY(-30px);
+}

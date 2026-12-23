@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link href="../styles.css" rel="stylesheet" type="text/css" media="all">
+    <link href="gallery.css" rel="stylesheet" type="text/css" media="all">
+    <link href="../adaptive.css" rel="stylesheet" type="text/css" media="all">
+    <link href="../curtain.css" rel="stylesheet" type="text/css" media="all">
+    <script src="../curtain.js" defer></script>
+    <script src="gallery.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Are+You+Serious&family=Road+Rage&family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  </head>
+  <body class="site-grid gallery-page">
+    <div id="curtain" aria-hidden="true"><img src="../images/curtain.png" alt=""></div>
+    <header>
+      <img src="../images/header2.png" alt="">
+    </header>
+
+    <nav id="header-nav" aria-label="Main navigation">
+      <a href="../index.html" aria-label="Home">
+        <img src="../images/logo.svg" id="logo" alt="">
+      </a>
+      <div id="nav-links">
+        <a href="../about-page/about.html">
+          <h3 class="text-nav" id="info">INFO</h3>
+        </a>
+        <a href="../gallery-page/gallery.html">
+          <h3 class="text-nav" id="gallery">GALLERY</h3>
+        </a>
+        <a href="../contacts-page/contacts.html">
+          <h3 class="text-nav" id="contact-nav">
+            <span class="d-only">CONTACT</span><span class="m-only">CONTACTS</span>
+          </h3>
+        </a>
+      </div>
+    </nav>
+
+    <main>
+      <img src="../images/frame.png" id="frame-left" class="hide-on-narrow" alt="" aria-hidden="true">
+      <img src="../images/frame.png" id="frame-right" class="hide-on-narrow" alt="" aria-hidden="true">
+
+      <div id="right-column">
+        <div id="title">
+          <h1>Live! From the stage</h1>
+          <h2>For the audience at home.</h2>
+        </div>
+
+        <img src="../images/light.svg" id="light" alt="" aria-hidden="true">
+
+        <a id="desc" class="note" href="https://chuuryn.github.io/SURRENDER/" target="_blank" rel="noopener noreferrer" aria-live="polite">
+          <h3>Surrender - Interactive Web Poem</h3>
+          <p>Surrender is an interactive web experience that opens a private window into the subconscious of someone consumed by a forbidden devotion to a figure of the cloth.</p>
+        </a>
+      </div>
+
+      <div id="tv">
+        <img src="../images/tv-final.png" id="tv-frame" alt="">
+        <img src="../images/surrender.gif" id="screen" alt="">
+        <button id="knob-button" type="button" aria-label="Change the TV program">
+          <img src="../images/knob-final.png" alt="">
+        </button>
+      </div>
+      <p id="instruct">Turn the knob to change the channel.</p>
+      <p id="click-me">Click me!</p>
+      <!-- Mobile only (hidden on desktop by adaptive.css) -->
+      <button id="prev" class="nav-arrow" type="button" aria-label="Previous work"></button>
+      <button id="next" class="nav-arrow" type="button" aria-label="Next work"></button>
+    </main>
+
+    <footer>
+      <img src="../images/floorboard.png" alt="">
+    </footer>
+  </body>
+  
+</html>
