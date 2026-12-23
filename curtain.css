@@ -1,18 +1,21 @@
 /* The curtain shares the frames' z-index; later DOM order keeps the frames above it. */
 
-#curtain {
-  --curtain-open:  0.8s;     /* how long it takes to rise when a page loads */
-  --curtain-close: 0.5s;   /* how long it takes to drop before leaving a page */
+:root {
+  --curtain-open: 0.8s;
+  --curtain-close: 0.5s;
+}
 
+#curtain {
   position: fixed;
   inset: 0;
   z-index: 9;
   pointer-events: none;
   transform: translateY(-10%);
+  transition: transform var(--curtain-open) ease-in-out;
 }
 
 #curtain.is-opening {
-  animation: curtain-up var(--curtain-open) ease-in-out forwards;
+  transform: translateY(-200%);
 }
 
 #curtain img {
@@ -25,17 +28,8 @@
 
 #curtain.is-closing {
   pointer-events: auto; /* blocks clicks while it drops */
-  animation: curtain-down var(--curtain-close) ease-in forwards;
-}
-
-@keyframes curtain-up {
-  from { transform: translateY(-10%); }
-  to   { transform: translateY(-200%); }
-}
-
-@keyframes curtain-down {
-  from { transform: translateY(-200%); }
-  to   { transform: translateY(-10%); }
+  transition-duration: var(--curtain-close);
+  transition-timing-function: ease-in;
 }
 
 @media (prefers-reduced-motion: reduce) {
