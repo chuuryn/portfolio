@@ -1,0 +1,127 @@
+main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  row-gap: var(--stage-gap);
+}
+
+.page-title {
+  margin: 0 0 1vw;
+}
+
+/* ---------- CONTACT SECTION ---------- */
+#contact {
+  text-align: center;
+  transform: translateY(-10%);
+}
+
+#cont-img {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  margin-top: 6vw;
+}
+
+/* Per-item settings:
+   --rest     resting tilt
+   --wiggle   extra rotation on hover (added to --rest)
+   --alt-w    width of the hover image relative to the normal one
+              (use 1 if both images were exported at the same size) */
+.c-link {
+  display: block;
+  --rest: 0deg;
+  --wiggle: 0deg;
+  --alt-w: 1;
+}
+
+#c-insta {
+  grid-column: 2 / 5;
+  width: 92%;
+  --rest: -5deg;
+  --wiggle: -10deg;
+  --alt-w: 1.5;      /* was 1.7: the hover camera was too tall. New value = old value x (normal camera height / hover camera height) */
+}
+
+#c-mail {
+  grid-column: 5 / 9;
+  justify-self: center;
+  width: 60%;
+  --rest: 0deg;
+  --wiggle: -5deg;
+}
+
+#c-phone {
+  grid-column: 9 / 13;
+  justify-self: end;
+  width: 105%;
+  margin-right: -5%;
+  --rest: 5deg;
+  --wiggle: 5deg;
+}
+
+.c-art {
+  display: block;
+  position: relative;
+  transform-origin: bottom center;
+  transform: rotate(var(--rest));
+}
+
+.c-link:hover .c-art,
+.c-link:focus-visible .c-art {
+  transform: rotate(calc(var(--rest) + var(--wiggle)));
+}
+
+#c-insta:hover .c-art,
+#c-insta:focus-visible .c-art {
+  transform: translateX(-3.5vw) rotate(calc(var(--rest) + var(--wiggle)));
+}
+
+.c-art img {
+  display: block;
+  width: 100%;
+}
+
+.c-art .alt {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(100% * var(--alt-w));
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.c-link:hover .base,
+.c-link:focus-visible .base {
+  opacity: 0;
+}
+
+.c-link:hover .alt,
+.c-link:focus-visible .alt {
+  opacity: 1;
+}
+
+@media (max-width: 500px) {
+  .c-link:hover .base {
+    opacity: 1;
+  }
+
+  .c-link:hover .alt {
+    opacity: 0;
+  }
+
+  .c-link:active .base {
+    opacity: 0;
+  }
+
+  .c-link:active .alt {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-art,
+  .c-art img {
+    transition: none;
+  }
+}
