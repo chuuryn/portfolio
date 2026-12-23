@@ -3,6 +3,32 @@ const knobButton = document.querySelector("#knob-button");
 const descriptionCard = document.querySelector("#desc");
 const descriptionTitle = document.querySelector("#desc h3");
 const descriptionText = document.querySelector("#desc p");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function animateDescriptionText(element, animation) {
+  if (prefersReducedMotion.matches) {
+    element.classList.remove("description-fade-in", "description-fade-out");
+    return;
+  }
+
+  element.classList.remove("description-fade-in", "description-fade-out");
+  void element.offsetWidth;
+  element.classList.add(animation);
+  if (animation === "description-fade-in") {
+    element.addEventListener(
+      "animationend",
+      () => element.classList.remove(animation),
+      { once: true }
+    );
+  }
+}
+
+function updateDescriptionText(element, text) {
+  element.classList.remove("description-fade-out");
+  void element.offsetWidth;
+  element.textContent = text;
+  animateDescriptionText(element, "description-fade-in");
+}
 
 const arrowStyles = document.createElement("style");
 arrowStyles.textContent = `
@@ -53,12 +79,14 @@ function changeProgram(direction, turnKnob) {
 
   currentProgram = (currentProgram + direction + programs.length) % programs.length;
   const program = programs[currentProgram];
+  animateDescriptionText(descriptionTitle, "description-fade-out");
+  animateDescriptionText(descriptionText, "description-fade-out");
   screen.src = "../images/buf.gif";
 
   window.setTimeout(() => {
     screen.src = program.src;
-    descriptionTitle.textContent = program.title;
-    descriptionText.textContent = program.description;
+    updateDescriptionText(descriptionTitle, program.title);
+    updateDescriptionText(descriptionText, program.description);
     descriptionCard.href = program.href;
     if (turnKnob) {
       knobButton.disabled = false;
