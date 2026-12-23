@@ -1,13 +1,25 @@
-// Curtain transition for internal navigation.
-// Opening is pure CSS (see curtain.css). This file only handles CLOSING:
-//   before following an internal link
+// Curtain transition for page loading and internal navigation.
 (function () {
   var curtain = document.getElementById('curtain');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var openingTimer;
+
+  function open() {
+    if (!curtain || reduceMotion) return;
+    clearTimeout(openingTimer);
+    openingTimer = setTimeout(function () {
+      curtain.classList.add('is-opening');
+    }, 500);
+  }
+
+  // Wait for the page and its dependent resources, then leave a brief pause before opening.
+  window.addEventListener('load', open);
 
   // Drops the curtain, then calls done(). Falls back to a timer so it can never get stuck.
   function close(done) {
     if (!curtain || reduceMotion) { done(); return; }
+    clearTimeout(openingTimer);
+    curtain.classList.remove('is-opening');
     var finished = false;
     function finish() {
       if (finished) return;
@@ -39,9 +51,11 @@
   window.addEventListener('pageshow', function (e) {
     if (e.persisted && curtain) {
       curtain.classList.remove('is-closing');
+      curtain.classList.remove('is-opening');
       curtain.style.animation = 'none';
       void curtain.offsetWidth;          // restart the opening animation
       curtain.style.animation = '';
+      open();
     }
   });
 })();
