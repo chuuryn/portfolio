@@ -1,0 +1,136 @@
+main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  row-gap: var(--stage-gap);
+}
+
+.page-title {
+  margin: 0 0 1vw;
+}
+
+/* ---------- INFO SECTION ---------- */
+#me {
+  position: relative;          /* NEW: decorations are positioned in % of this box */
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  transform: translateY(-10%);
+}
+
+.note {
+  position: relative;
+  z-index: 3;
+  width: auto;
+  height: auto;
+}
+
+#hello {
+  grid-area: 1 / 1 / 2 / 6; /*row-start/col-start/row-end/col-end*/
+  z-index: 2;
+  transform-origin: top;
+}
+
+#programs {
+  transform: rotate(-7deg) translateY(10%) translateX(-10%);
+  grid-area: 2 / 3 / 3 / 8;
+  align-self: start;
+  margin-top: -2vw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1vw;
+  transform-origin: right;
+}
+
+#programs h3 {
+  flex: 0 0 100%;
+}
+
+#interests {
+  grid-area: 2 / 7 / 3 / 12;
+  z-index: 4;
+  transform: rotate(5deg) translateY(-10%);
+  transform-origin: left;
+}
+
+#persona {
+  grid-area: 1 / 6 / 3 / 11;
+  align-self: end;
+  position: relative;
+  height: 0;
+  margin: 0;
+}
+
+#rabbit {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  z-index: 3;
+}
+
+#light {
+position: absolute;
+  bottom: -5vw;
+  left: 50%;
+  width: 100%;
+  z-index: 1;
+  filter: none;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  translate: -45% -40%;
+  animation: light-rotate 40s linear infinite;
+}
+
+@keyframes light-rotate {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #light {
+    animation: none;
+  }
+}
+
+.icon {
+  width: 3vw;
+  filter: none;
+}
+
+/* ---------- DECORATIONS ----------
+   They sit on top of the grid and never take part in it: absolutely positioned,
+   with an explicit size, so they can't push the notes around.
+   left / top / width are % of #me (the whole info section), so they scale with it.
+   Nudge any of them by changing those three numbers (and the rotation). */
+#feather,
+#jar,
+#jar2,
+#album {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+
+#feather { left: 42%; top: 40%; width: 20%; z-index: 3; transform: rotate(10deg); }
+#jar     { left: 90%; top: 51%; width: 5%;  z-index: 5; transform: rotate(-8deg); }
+#jar2    { left: 96%; top: 50%; width: 7%;  z-index: 5; transform: rotate(6deg); }
+#album   { left: 2%; bottom: 11%; width: 10%; z-index: 1; transform: rotate(5deg); }
+
+
+#interests:hover {
+  transform: scale(1.1);
+}
+
+#hello:hover {
+  transform: scale(1.05);
+}
+
+#programs:hover {
+  transform: scale(1.05) rotate(-10deg);
+}
