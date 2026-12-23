@@ -8,9 +8,11 @@
   inset: 0;
   z-index: 9;
   pointer-events: none;
-  transform: translateY(-200%);
-  animation: curtain-up var(--curtain-open) ease-in-out 0.15s both;
-  /* "both": the curtain already covers the page on the very first paint, then rises */
+  transform: translateY(-10%);
+}
+
+#curtain.is-opening {
+  animation: curtain-up var(--curtain-open) ease-in-out forwards;
 }
 
 #curtain img {
