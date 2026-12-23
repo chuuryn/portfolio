@@ -99,12 +99,21 @@ main > h1 {
   margin: 0;
 }
 
-#desc {
-  display: block;
+#description-wrap {
+  position: relative;
   justify-self: start;
   align-self: end;
-  z-index: 5;
   width: 90%;
+  max-width: 40rem;
+  min-width: 0;
+}
+
+#desc {
+  display: block;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-width: 0;
   height: auto;
   text-align: left;
   transform: rotate(5deg);
@@ -112,34 +121,46 @@ main > h1 {
   color: var(--color);
 }
 
+@keyframes description-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes description-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+#desc .description-fade-in {
+  animation: description-fade-in 350ms ease-out both;
+}
+
+#desc .description-fade-out {
+  animation: description-fade-out 200ms ease-in forwards;
+}
+
 #desc:hover {
   transform-origin: top left;
   transform: scale(1.1) rotate(5deg);
 }
 
-/* ---------- DECORATIONS ----------
-   They float on top of the grid: absolutely positioned with an explicit size,
-   so they never take a cell or push the title / note around.
-   left / top / width are % of the box they sit in. */
-
-/* Starburst behind the note's top-right corner.
-   Its % are of #right-column (the title + note area). It was the reason the
-   layout broke: as a normal child it became its own grid row at full size. */
+/* ---------- DECORATIONS ----------*/
 #light {
   position: absolute;
-  left: 75%;
-  top: 47%;
+  right: -13%;
+  top: 18%;
   width: 29%;
   height: auto;
   max-width: none;
   z-index: 1;                    /* below the note (z-index 5) */
+  translate: 0 -50%;
+  transform-origin: center;
   filter: none;
   pointer-events: none;
 }
 
 /* Reusable class for any other little decoration (studs, beads, stars...).
-   Put them directly inside <main>; % are then of the whole page area.
-   Usage: <img class="deco" style="--x: 2%; --y: 1%; --w: 4%" src="..." alt="" aria-hidden="true"> */
+   Put them directly inside <main>; % are then of the whole page area.*/
 .deco {
   position: absolute;
   left: var(--x, 0);
