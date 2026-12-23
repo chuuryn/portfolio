@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome!</title>
+
+    <link href="styles.css" rel="stylesheet" type="text/css" media="all">
+    <link href="index.css" rel="stylesheet" type="text/css" media="all">
+    <link href="adaptive.css" rel="stylesheet" type="text/css" media="all">
+    <link href="curtain.css" rel="stylesheet" type="text/css" media="all">
+    <script src="curtain.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Are+You+Serious&family=Road+Rage&family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  </head>
+  <body class="index-page">
+    <div id="curtain" aria-hidden="true"><img src="images/curtain.png" alt=""></div>
+    <header>
+      <img src="images/header2.png">
+    </header>
+    
+    <nav id="header-nav" aria-label="Main navigation">
+      <a href="index.html" aria-label="Home">
+        <img src="images/logo.svg" id="logo" alt="">
+      </a>
+      <div id="nav-links">
+        <a href="about-page/about.html">
+          <h3 class="text-nav" id="info">INFO</h3>
+        </a>
+        <a href="gallery-page/gallery.html">
+          <h3 class="text-nav" id="gallery">GALLERY</h3>
+        </a>
+        <a href="contacts-page/contacts.html">
+          <h3 class="text-nav" id="contact-nav">
+            <span class="d-only">CONTACT</span><span class="m-only">CONTACTS</span>
+          </h3>
+        </a>
+      </div>
+    </nav>
+    
+    <img src="images/frame.png" id="frame-left" class="hide-on-narrow" alt="" aria-hidden="true">
+    <img src="images/frame.png" id="frame-right" class="hide-on-narrow" alt="" aria-hidden="true">
+
+    <main>
+      <div id="ticket">
+        <img src="images/ticket.svg" id="paper" alt="">
+        <h3 id="top-line">TICKET FOR ONE</h3>
+        <p id="line">A multimedia artist who mixes the real and the drawn, with a soft spot for the creepy and the weird.</p>
+        <h3 id="bot-line">NOW ON STAGE</h3>
+
+        <!-- Decorations: absolutely positioned, so they don't take part in the ticket's layout (see index.css) -->
+        <img src="images/star.png" id="star" alt="" aria-hidden="true">
+        <img src="images/feather.png" id="feather" alt="" aria-hidden="true">
+      </div>
+
+      <!-- Starburst + rabbit: their own grid-placed group, NOT part of the ticket,
+           so the mobile layout can move them next to the arrow (see #burst in index.css) -->
+      <figure id="burst">
+        <img src="images/light.svg" id="light" alt="" aria-hidden="true">
+        <img src="images/rabbit3.png" id="rabbit" alt="" aria-hidden="true">
+      </figure>
+
+      <div id="right-column">
+        <div id="title">
+          <h1><span class="d-only">Meet</span><span class="m-only">Introducing</span> Chu!</h1>
+          <h2>See their works.</h2>
+        </div>
+
+        <a href="gallery-page/gallery.html" id="arrow-link">
+          <img src="images/arrow.png" alt="View the gallery">
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <img src="images/floorboard.png" alt="">
+    </footer>
+  </body>
+</html>
