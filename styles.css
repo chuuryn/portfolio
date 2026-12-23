@@ -3,7 +3,7 @@
   --primary-color: #FFE1BF;
   --secondary-color: #FD9114;
   --color: #010100;
-  --font-size: 1vw;
+  --font-size: clamp(0.875rem, 1vw, 1rem);
   --header-font-size: 2.5cqi;
   --bg-img: url("images/bg-pattern.svg");
   --tile: 50px;
@@ -78,6 +78,7 @@ nav {
   background-color: var(--primary-color);
   color: var(--color);
   width: min(100%, 40rem);
+  min-width: 0;
   height: auto;
   padding: clamp(0.9rem, 2vw, 1.5rem);
   box-shadow: 0 0 5px #010100;
@@ -90,7 +91,7 @@ nav {
 }
 h1 {
   font-family: "Are You Serious", cursive;
-  font-size: 4vw;
+  font-size: clamp(2.25rem, 4vw, 4.5rem);
   color: var(--primary-color);
   font-weight: 100;
   padding: 0;
@@ -100,7 +101,7 @@ h1 {
 h2 {
   font-family: "Ubuntu Sans Mono", monospace;
   text-transform: uppercase;
-  font-size: 1.5vw;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
   color: var(--secondary-color);
   font-weight: 100;
   padding: 0;
@@ -110,7 +111,7 @@ h2 {
 h3 {
   margin: 0;
   font-family: "Road Rage", sans-serif;
-  font-size: 2vw;
+  font-size: clamp(1.25rem, 2vw, 2rem);
   font-weight: 100;
 }
 
@@ -160,10 +161,11 @@ footer {
 
 #header-nav {
   position: fixed;
-  top: -2rem;
+  top: 0;
   left: 0;
   width: 100%;
   height: 20vh;
+  transform: translateY(-20%);
   z-index: 11;
   display: flex;
   justify-content: center;
@@ -171,7 +173,6 @@ footer {
   --nav-gap: clamp(1.25rem, 3vw, 3rem);
   gap: var(--nav-gap);
   padding-inline: clamp(1.25rem, 3vw, 3rem);
-  padding-bottom: 1.5vh;
   /*filter: drop-shadow(0 4px 3px #010100);*/
 }
 
@@ -181,6 +182,10 @@ footer {
   justify-content: flex-start;
   align-content: start;
   gap: var(--nav-gap);
+}
+
+#header-nav .mobile-menu-toggle {
+  display: none;
 }
 
 #header-nav a:active {
@@ -196,16 +201,17 @@ footer {
 .text-nav {
   margin: 0;
   font-size: clamp(1.1rem, 2vw, 2rem);
-  padding-bottom: 1rem;
-  transform: translateY(1rem);
+  padding-bottom: 0;
+  transform: none;
+  filter: drop-shadow(0 4px 3px #010100);
 }
 
 #logo {
   display: block;
   position: static;
-  width: clamp(3rem, 5vw, 5.5rem);
+  width: clamp(2rem, 3.5vw, 3.25rem);
   height: auto;
-  filter: none;
+  filter: drop-shadow(0 4px 3px #010100);
 }
 
 #frame-left {
