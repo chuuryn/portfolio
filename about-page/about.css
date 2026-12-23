@@ -23,7 +23,9 @@ main {
 .note {
   position: relative;
   z-index: 3;
-  width: auto;
+  width: 100%;
+  max-width: 40rem;
+  min-width: 0;
   height: auto;
 }
 
@@ -117,10 +119,27 @@ position: absolute;
   max-width: none;
 }
 
+#jar,
+#jar2,
+#album {
+  --drag-x: 0vw;
+  --drag-y: 0vh;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
 #feather { left: 42%; top: 40%; width: 20%; z-index: 3; transform: rotate(10deg); }
-#jar     { left: 90%; top: 51%; width: 5%;  z-index: 5; transform: rotate(-8deg); }
-#jar2    { left: 96%; top: 50%; width: 7%;  z-index: 5; transform: rotate(6deg); }
-#album   { left: 2%; bottom: 11%; width: 10%; z-index: 1; transform: rotate(5deg); }
+#jar     { left: 90%; top: 51%; width: 5%;  z-index: 5; transform: translate(var(--drag-x), var(--drag-y)) rotate(-8deg); }
+#jar2    { left: 96%; top: 50%; width: 7%;  z-index: 5; transform: translate(var(--drag-x), var(--drag-y)) rotate(6deg); }
+#album   { left: 2%; bottom: 11%; width: 10%; z-index: 1; transform: translate(var(--drag-x), var(--drag-y)) rotate(5deg); }
+
+#jar.is-dragging,
+#jar2.is-dragging,
+#album.is-dragging {
+  cursor: grabbing;
+  z-index: 6;
+}
 
 
 #interests:hover {
