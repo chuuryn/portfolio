@@ -175,8 +175,6 @@ footer {
   /*filter: drop-shadow(0 4px 3px #010100);*/
 }
 
-
-
 #nav-links {
   display: flex;
   align-items: center;
@@ -253,10 +251,7 @@ img {
 
 a {
   text-decoration: none;
-}
-
-a:hover {
-
+  color: var(--primary-color);
 }
 
 a:visited {
