@@ -9,6 +9,8 @@
     <link href="../adaptive.css" rel="stylesheet" type="text/css" media="all">
     <link href="../curtain.css" rel="stylesheet" type="text/css" media="all">
     <script src="../curtain.js" defer></script>
+    <script src="../navigation.js" defer></script>
+    <script src="about.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Are+You+Serious&family=Road+Rage&family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -25,6 +27,9 @@
       <a href="../index.html" aria-label="Home">
         <img src="../images/logo.svg" id="logo" alt="">
       </a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">
+        <img src="../images/hamburger.svg" alt="">
+      </button>
       <div id="nav-links">
         <a href="../about-page/about.html">
           <h3 class="text-nav" id="info">INFO</h3>
@@ -80,9 +85,9 @@
         <!-- Decorations: absolutely positioned on top of the grid (see about.css).
              The arrow moved inside #me so it scales with the rest of the section. -->
         <img src="../images/feather.png" id="feather" alt="" aria-hidden="true">
-        <img src="../images/jar.png" id="jar" alt="" aria-hidden="true">
-        <img src="../images/jar2.png" id="jar2" alt="" aria-hidden="true">
-        <img src="../images/album.png" id="album" alt="" aria-hidden="true">
+        <img src="../images/jar.png" id="jar" alt="" aria-hidden="true" draggable="false">
+        <img src="../images/jar2.png" id="jar2" alt="" aria-hidden="true" draggable="false">
+        <img src="../images/album.png" id="album" alt="" aria-hidden="true" draggable="false">
       </div>
       <footer>
         <img src="../images/floorboard.png">
