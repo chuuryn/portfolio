@@ -1,28 +1,67 @@
-const eyes = document.querySelectorAll("[data-eye]");
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-window.addEventListener("mousemove", (e) => {
-  eyes.forEach((eye) => {
-    const pupil = eye.querySelector(".pupil");
-    const rect = eye.getBoundingClientRect();
+document.querySelectorAll("#album, #jar, #jar2").forEach((decoration) => {
+  let offsetX = 0;
+  let offsetY = 0;
+  let drag = null;
 
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
+  const applyOffset = () => {
+    decoration.style.setProperty("--drag-x", `${offsetX}vw`);
+    decoration.style.setProperty("--drag-y", `${offsetY}vh`);
+  };
 
-    const dx = e.clientX - centerX;
-    const dy = e.clientY - centerY;
+  const endDrag = (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    drag = null;
+    decoration.classList.remove("is-dragging");
+  };
 
-    // Max travel inside the eye box (leave room for the pupil's own radius)
-    const maxX = rect.width * 0.28;
-    const maxY = rect.height * 0.25;
+  const keepWithinViewport = () => {
+    const bounds = decoration.getBoundingClientRect();
+    const correctionX = clamp(0, -bounds.left, window.innerWidth - bounds.right);
+    const correctionY = clamp(0, -bounds.top, window.innerHeight - bounds.bottom);
+    if (correctionX === 0 && correctionY === 0) return;
 
-    const angle = Math.atan2(dy, dx);
-    const distance = Math.hypot(dx, dy);
+    offsetX += (correctionX / window.innerWidth) * 100;
+    offsetY += (correctionY / window.innerHeight) * 100;
+    applyOffset();
+  };
 
-    // Soft falloff so it tracks smoothly even when the cursor is far away
-    const clampedDist = Math.min(distance * 0.15, Math.hypot(maxX, maxY));
-    const offsetX = Math.max(-maxX, Math.min(maxX, Math.cos(angle) * clampedDist));
-    const offsetY = Math.max(-maxY, Math.min(maxY, Math.sin(angle) * clampedDist));
+  decoration.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
 
-    pupil.style.transform = `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px))`;
+    const bounds = decoration.getBoundingClientRect();
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startOffsetX: offsetX,
+      startOffsetY: offsetY,
+      minX: Math.min(0, -bounds.left),
+      maxX: Math.max(0, window.innerWidth - bounds.right),
+      minY: Math.min(0, -bounds.top),
+      maxY: Math.max(0, window.innerHeight - bounds.bottom),
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+    };
+
+    decoration.setPointerCapture(event.pointerId);
+    decoration.classList.add("is-dragging");
+    event.preventDefault();
   });
+
+  decoration.addEventListener("pointermove", (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const deltaX = clamp(event.clientX - drag.startX, drag.minX, drag.maxX);
+    const deltaY = clamp(event.clientY - drag.startY, drag.minY, drag.maxY);
+    offsetX = drag.startOffsetX + (deltaX / drag.viewportWidth) * 100;
+    offsetY = drag.startOffsetY + (deltaY / drag.viewportHeight) * 100;
+    applyOffset();
+  });
+
+  decoration.addEventListener("pointerup", endDrag);
+  decoration.addEventListener("pointercancel", endDrag);
+  decoration.addEventListener("lostpointercapture", endDrag);
+  window.addEventListener("resize", keepWithinViewport);
 });
