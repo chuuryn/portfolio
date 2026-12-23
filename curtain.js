@@ -8,7 +8,9 @@
     if (!curtain || reduceMotion) return;
     clearTimeout(openingTimer);
     openingTimer = setTimeout(function () {
-      curtain.classList.add('is-opening');
+      if (!curtain.classList.contains('menu-curtain')) {
+        curtain.classList.add('is-opening');
+      }
     }, 500);
   }
 
@@ -21,14 +23,26 @@
     clearTimeout(openingTimer);
     curtain.classList.remove('is-opening');
     var finished = false;
+    var closeDuration = getComputedStyle(curtain).getPropertyValue('--curtain-close').trim();
+    var duration = parseFloat(closeDuration);
+    var timeout = duration * (closeDuration.slice(-2) === 'ms' ? 1 : 1000) + 100;
+    var fallbackTimer;
+
     function finish() {
       if (finished) return;
       finished = true;
+      clearTimeout(fallbackTimer);
+      curtain.removeEventListener('transitionend', onTransitionEnd);
       done();
     }
+
+    function onTransitionEnd(event) {
+      if (event.target === curtain && event.propertyName === 'transform') finish();
+    }
+
+    curtain.addEventListener('transitionend', onTransitionEnd);
     curtain.classList.add('is-closing');
-    curtain.addEventListener('animationend', finish, { once: true });
-    setTimeout(finish, 1200);
+    fallbackTimer = setTimeout(finish, Number.isFinite(timeout) ? timeout : 1200);
   }
 
   // Internal links: drop the curtain, then go.
@@ -52,9 +66,12 @@
     if (e.persisted && curtain) {
       curtain.classList.remove('is-closing');
       curtain.classList.remove('is-opening');
-      curtain.style.animation = 'none';
+      curtain.classList.remove('menu-curtain');
+      curtain.style.transition = 'none';
+      curtain.style.transform = 'translateY(-10%)';
       void curtain.offsetWidth;          // restart the opening animation
-      curtain.style.animation = '';
+      curtain.style.transition = '';
+      curtain.style.transform = '';
       open();
     }
   });
